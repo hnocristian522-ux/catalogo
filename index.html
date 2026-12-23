@@ -414,7 +414,7 @@ async function anotarIngreso(clave){try{
   const h=new URLSearchParams(location.hash.slice(1)).get('k');
   if(h)history.replaceState(null,'',location.pathname+location.search);
   const c=h||localStorage.getItem('sdj_clave');
-  if(c){$('pMsg').textContent='Abriendo su catálogo…';try{await abrirCon(c)}catch(e){localStorage.removeItem('sdj_clave');$('pMsg').textContent='Ingrese la clave que le envió su vendedor.';$('pErr').textContent=e==='clave'?'Esa clave no está activa. Pida una nueva a su vendedor.':'No se pudo abrir el catálogo. Revise su conexión.'}}
+  if(c){$('pMsg').textContent='Abriendo su catálogo…';try{await abrirCon(c)}catch(e){if(e==='clave')localStorage.removeItem('sdj_clave');$('pMsg').textContent='Ingrese la clave que le envió su vendedor.';$('pErr').textContent=e==='clave'?'Esa clave no está activa. Pida una nueva a su vendedor.':'No se pudo abrir el catálogo. Revise su conexión.'}}
 })();
 addEventListener('hashchange',()=>{if(location.hash.includes('k='))location.reload()});
 $('pForm').onsubmit=async e=>{e.preventDefault();$('pErr').textContent='';const b=e.target.querySelector('button');b.disabled=true;b.textContent='Abriendo…';
