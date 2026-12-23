@@ -256,6 +256,7 @@ button{cursor:pointer;border:0;background:none}
   <p id="pMsg">Ingrese la clave que le envió su vendedor.</p>
   <form id="pForm"><input id="pClave" placeholder="Su clave" autocomplete="off" autocapitalize="characters" aria-label="Clave de cliente"><p class="err" id="pErr" role="alert"></p><button class="enviar">Entrar</button></form>
   <a id="pPedir" href="#" target="_blank" rel="noopener">No tengo clave: pedirla por WhatsApp</a>
+  <p style="margin:14px 0 0;font-size:12.5px;color:#9aa1a9">Su clave es personal. Por seguridad se registra cada ingreso.</p>
 </div></div>
 <header class="barra">
   <img src="logo.png" alt="Septimotos DJ">
@@ -396,8 +397,18 @@ async function abrirCon(claveCruda){
   const bin=new Uint8Array(await (await fetch('catalogo.bin?_t='+Date.now())).arrayBuffer());
   const gz=await crypto.subtle.decrypt({name:'AES-GCM',iv:bin.slice(0,12)},K,bin.slice(12));
   const txt=await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
-  CLI=dato.cli;localStorage.setItem('sdj_clave',clave);iniciar(JSON.parse(txt));
+  CLI=dato.cli;localStorage.setItem('sdj_clave',clave);iniciar(JSON.parse(txt));anotarIngreso(clave);
 }
+// Anota el ingreso (cliente, fecha y aparato) para detectar claves compartidas. Nunca frena el catalogo.
+async function anotarIngreso(clave){try{
+  const u=D.cfg.registro;if(!u||(location.hostname==='localhost'&&!sessionStorage.getItem('sdj_reg')))return;
+  let a=localStorage.getItem('sdj_aparato');if(!a){a=[...crypto.getRandomValues(new Uint8Array(8))].map(b=>b.toString(16).padStart(2,'0')).join('');localStorage.setItem('sdj_aparato',a)}
+  const h=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('reg|'+clave)));const r=[...h].slice(0,6).map(b=>b.toString(16).padStart(2,'0')).join('');
+  const [ur,ut]=(localStorage.getItem('sdj_ing')||'').split('|');if(ur===r&&Date.now()-ut<18e5)return;
+  const g=navigator.userAgent,t=/iPhone|iPad/.test(g)?'iPhone/iPad':/Android/.test(g)?'Android':/Windows/.test(g)?'Windows':/Mac/.test(g)?'Mac':'Otro';
+  await fetch(u,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({r,a,t,n:CLI.nombre,c:CLI.ciudad,v:CLI.tipo})});
+  localStorage.setItem('sdj_ing',r+'|'+Date.now());
+}catch(e){}}
 (async()=>{
   fetch('accesos.json?_t='+Date.now()).then(r=>r.json()).then(a=>{$('pPedir').href='https://wa.me/'+a._.whatsapp+'?text='+encodeURIComponent('Hola, quiero acceso al catálogo mayorista de '+a._.negocio+'.')}).catch(()=>{});
   const h=new URLSearchParams(location.hash.slice(1)).get('k');
