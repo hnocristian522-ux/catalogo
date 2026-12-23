@@ -9,18 +9,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800&family=Saira:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-.club{background:#fff;color:var(--tinta);border-bottom:1px solid var(--linea)}
-.club .in{max-width:1280px;margin:0 auto;padding:16px 20px;display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center}
-.club .niv{display:flex;align-items:center;gap:12px}.club .ins{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:700 24px var(--tit);color:#000;background:var(--cn);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--cn)}
-.club .niv small{display:block;color:var(--gris);font-size:12px}.club .niv b{font:700 24px/1 var(--tit);letter-spacing:.3px;color:var(--tinta)}
-.club .pts b{font:700 34px/1 var(--tit);color:#128200}.club .pts span{display:block;font-size:13px;color:#4a5058}.club .pts em{font-style:normal;color:#8a5a00;font-size:12.5px;display:block;margin-top:2px}
-.club .av{min-width:0}.club .av p{margin:0 0 7px;font-size:13.5px;color:#33383e}.club .av p b{color:#000}
-.club .riel{position:relative;height:10px;border-radius:6px;background:#e3e6ea}.club .riel i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,var(--verde-osc),var(--verde))}
-.club .marcas{display:flex;justify-content:space-between;font-size:11.5px;color:var(--gris);margin-top:5px}.club .marcas .ya{color:var(--tinta);font-weight:600}
-.club .vence{grid-column:1/-1;margin:0;font-size:12.5px;color:var(--gris);order:5}.club .vence b{color:var(--tinta)}.club .vence.ya{color:#8a5a00}.club .vence.ya b{color:#8a5a00}
-.club .cmas{background:none;border:1.5px solid var(--azul-osc);color:var(--azul-osc);border-radius:10px;padding:9px 12px;font:600 13px var(--txt);cursor:pointer;white-space:nowrap}
+.club{color:#16181b}
+.tclub{background:linear-gradient(135deg,var(--c1),var(--c2));border-radius:18px;padding:18px 20px 16px;box-shadow:0 14px 30px rgba(0,25,60,.28),inset 0 1px 0 rgba(255,255,255,.6);display:grid;gap:12px}
+.tclub .arr{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;font-weight:500}.tclub .arr b{font:800 26px/1 var(--tit)}
+.tclub .num{font:800 44px/.95 var(--tit)}.tclub .num small{font:500 15px var(--txt);margin-left:7px}
+.tclub .num.txt{font-size:30px;line-height:1.02}
+.tclub .pend{font-size:13.5px;font-weight:600;margin-top:4px}
+.tclub .tramos{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px}.tclub .tramos span{font-size:12px;font-weight:500}.tclub .tramos .ya{font-weight:700}
+.tclub .tramos i{display:block;height:9px;border-radius:5px;background:rgba(0,0,0,.16);overflow:hidden;margin-bottom:4px}.tclub .tramos i u{display:block;height:100%;background:#16181b;border-radius:5px}
+.tclub p{margin:0;font-size:14px;line-height:1.35}
+.tclub .baj{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12.5px;line-height:1.3}
+.tclub .cmas{flex:none;background:#16181b;color:#fff;border-radius:9px;padding:9px 14px;font:600 13.5px var(--txt)}
 .regl{padding:24px 22px}.regl h2{font:700 28px/1.1 var(--tit);margin:0 40px 10px 0}.regl li{margin:0 0 8px}.regl ul{padding-left:18px;margin:0 0 14px}.regl table{border-collapse:collapse;width:100%;font-size:14px}.regl td,.regl th{border-bottom:1px solid var(--linea);padding:7px 6px;text-align:left}
-@media(max-width:820px){.club .in{grid-template-columns:1fr 1fr;gap:14px 12px;padding:14px}.club .av{grid-column:1/-1;order:3}.club .cmas{grid-column:1/-1;order:4}.club .pts{text-align:right}.club .pts b{font-size:30px}}
 :root{--negro:#000;--carbon:#15171a;--azul:#0a8cff;--azul-osc:#0667c4;--verde:#22e000;--verde-osc:#17a800;--fondo:#f1f2f4;--linea:#dfe2e6;--tinta:#16181b;--gris:#6a7078;--blanco:#fff;--tit:"Saira Condensed",Arial Narrow,sans-serif;--txt:"Saira",system-ui,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -41,32 +41,36 @@ button{cursor:pointer;border:0;background:none}
 .btn-pedido:hover{background:#3cf01c}
 .btn-pedido .n{background:#000;color:var(--verde);border-radius:99px;min-width:24px;padding:0 7px;font-size:14px;line-height:24px;text-align:center}
 
-.portada{background:linear-gradient(115deg,#0556a6 0,#0667c4 45%,#0a7fe8 100%);color:#fff;padding:24px 20px 46px;overflow:hidden;position:relative}
-.portada::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-112px;height:140px;border-top:5px solid var(--verde);border-radius:50%;box-shadow:0 -6px 30px rgba(34,224,0,.55);opacity:.9}
-.portada .in{max-width:1280px;margin:auto;position:relative;z-index:1}
-.portada h1{font-family:var(--tit);font-weight:800;font-size:clamp(30px,5vw,54px);line-height:1;margin:0 0 10px;max-width:16ch}
-.portada p{margin:0;color:#fff;max-width:52ch;font-size:16px}
-.portada .datos{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.portada .datos span{background:#fff;color:var(--tinta);border-radius:8px;padding:6px 12px;font-size:13.5px}
-.portada .datos b{color:var(--azul-osc);font-family:var(--tit);font-size:17px}
-
+.portada{background:radial-gradient(75% 125% at 78% -20%,#1391ff 0,rgba(19,145,255,0) 100%) var(--azul-osc);color:#fff;padding:26px 20px 10px;position:relative;overflow:hidden}
+.portada .in{max-width:1240px;margin:auto;position:relative;display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:40px;align-items:center}
+.portada .in.solo{grid-template-columns:1fr}
+.portada h1{font:800 clamp(34px,4.6vw,58px)/.98 var(--tit);margin:0 0 12px;text-wrap:balance}
+.portada p.datos{margin:0;font-size:16.5px;max-width:46ch}.portada .datos b{font-weight:600}
+.rep{margin-top:18px;background:#fff;color:#04498c;border-radius:10px;padding:12px 18px;font:700 18px var(--tit)}.rep:hover{background:#e6f2ff}
+.tira{position:sticky;top:var(--hb,65px);z-index:22;background:var(--azul-osc);padding:12px 20px 16px;margin-top:-1px}
+.tira .busca{max-width:1240px;margin:auto}.tira .cor{display:none}
 .cuerpo{max-width:1280px;margin:auto;padding:18px 20px}
-.busca{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-.busca .campo{flex:1 1 320px;position:relative}
-.busca input{width:100%;background:#fff;border:2px solid var(--azul);border-radius:12px;padding:16px 44px 16px 52px;font-size:17px;font-weight:500;box-shadow:0 4px 14px rgba(10,140,255,.18)}
-.busca input::placeholder{color:#4a5058}.busca input:focus{outline:none;border-color:var(--verde-osc);box-shadow:0 0 0 4px rgba(34,224,0,.25)}
-.busca .campo svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:24px;height:24px;color:var(--azul)}
+.busca{display:flex;gap:10px}
+.busca .campo{flex:1;min-width:0;position:relative}
+.busca input{width:100%;background:#fff;border:0;border-radius:12px;padding:17px 44px 17px 54px;font-size:18px;font-weight:500;box-shadow:0 6px 18px rgba(0,25,60,.22)}
+.busca input::placeholder{color:#4a5058}.busca input:focus{outline:none;box-shadow:0 0 0 4px var(--verde)}
+.busca .campo svg{position:absolute;left:17px;top:50%;transform:translateY(-50%);width:26px;height:26px;color:var(--azul-osc)}
 .busca .limpiar{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;color:var(--gris);font-size:18px}
-.btn-oscuro{background:var(--carbon);color:#fff;border-radius:10px;padding:0 18px;min-height:48px;font-family:var(--tit);font-weight:700;font-size:17px;display:flex;align-items:center;gap:8px}
-.btn-oscuro:hover{background:#000}
+.btn-oscuro{flex:none;background:#04498c;color:#fff;border-radius:10px;padding:0 18px;min-height:48px;font-family:var(--tit);font-weight:700;font-size:17px;display:flex;align-items:center;gap:8px}
+.btn-oscuro:hover{background:#033768}
 .btn-oscuro i{width:26px;height:26px;border-radius:50%;background:var(--azul);display:grid;place-items:center;font-style:normal;font-size:13px}
+.cates{display:grid;grid-template-columns:repeat(9,1fr);gap:10px;margin:0 0 22px}
+.cates button{background:#fff;border:2px solid transparent;border-radius:14px;padding:8px 6px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;font:700 15.5px/1.05 var(--tit);text-align:center}
+.cates button:hover{border-color:var(--azul)}.cates button.act{border-color:var(--azul-osc);background:#e6f2ff}
+.cates .f{width:100%;aspect-ratio:1.15;border-radius:9px;overflow:hidden;background:#fff;display:grid;place-items:center}.cates img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.cates .f.sol{background:var(--verde);font:800 30px/.9 var(--tit);color:#000}.cates .f.sol.az{background:var(--azul-osc);color:#fff}
 .motos{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:thin}
 .motos button{flex:none;background:#fff;border:1px solid var(--linea);border-radius:99px;padding:6px 14px;font-size:13.5px;font-weight:500}
 .motos button:hover{border-color:var(--azul);color:var(--azul-osc)}
 .motos span{flex:none;align-self:center;color:var(--gris);font-size:13px;margin-right:2px}
 
 .dos{display:grid;grid-template-columns:232px 1fr;gap:22px;align-items:start}
-.lado{position:sticky;top:76px;max-height:calc(100vh - 170px);overflow:auto;padding-right:4px}
+.lado{position:sticky;top:calc(var(--hb,65px) + 98px);max-height:calc(100vh - 260px);overflow:auto;padding-right:4px}
 .lado h2{font-family:var(--tit);font-size:19px;margin:0 0 8px}
 .lado button{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;padding:9px 10px;border-radius:8px;font-size:14.5px}
 .lado button small{color:var(--gris);font-size:12.5px}
@@ -183,16 +187,17 @@ button{cursor:pointer;border:0;background:none}
 .grande{padding:14px;display:flex;flex-direction:column;gap:10px;align-items:center}.grande img{max-width:100%;max-height:76vh;border-radius:10px}
 .tostada{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#000;color:#fff;padding:10px 18px;border-radius:99px;z-index:60;font-size:14px;border:1px solid var(--verde)}
 
-.puerta{position:fixed;inset:0;z-index:100;background:#000 radial-gradient(120% 90% at 50% 110%,#0b3d00 0,#031a33 45%,#000 78%);display:grid;place-items:center;padding:20px;color:#fff}
-.puerta .in{width:min(420px,100%);text-align:center}
-.puerta img{width:230px;max-width:70%}
-.puerta h1{font-family:var(--tit);font-size:30px;line-height:1.05;margin:18px 0 8px}
-.puerta p{color:#c9d2db;margin:0 0 18px}
-.puerta input{width:100%;text-align:center;font-family:var(--tit);font-weight:700;font-size:24px;letter-spacing:.08em;text-transform:uppercase;padding:13px;border-radius:10px;border:2px solid #2b3138;background:#0d1013;color:#fff}
-.puerta input:focus{border-color:var(--azul);outline:0}
+.puerta{position:fixed;inset:0;z-index:100;background:radial-gradient(90% 80% at 50% -10%,#1391ff 0,rgba(19,145,255,0) 100%) var(--azul-osc);display:grid;place-items:center;padding:20px;overflow:auto}
+.puerta .in{width:min(430px,100%);text-align:center;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,25,60,.4);padding:0 26px 24px}
+.puerta img{display:block;width:calc(100% + 52px);max-width:none;margin:0 -26px;height:132px;object-fit:contain;background:#000;padding:14px;border-bottom:4px solid var(--verde)}
+.puerta h1{font:800 32px/1.02 var(--tit);margin:22px 0 8px}
+.puerta p{color:#4a5058;margin:0 0 16px}
+.puerta input{width:100%;text-align:center;font:700 28px var(--tit);letter-spacing:.08em;text-transform:uppercase;padding:13px;border-radius:12px;border:2px solid #b9c4cf;background:#fff;color:var(--tinta)}
+.puerta input::placeholder{letter-spacing:0;text-transform:none;color:#6a7078;font-weight:600;font-size:22px}
+.puerta input:focus{border-color:var(--azul-osc);outline:0;box-shadow:0 0 0 4px rgba(10,140,255,.22)}
 .puerta .enviar{margin-top:10px}
-.puerta .err{color:#ff8a80;min-height:1.4em;margin:8px 0 0;font-size:14px}
-.puerta a{color:var(--verde);display:inline-block;margin-top:14px;font-size:14.5px}
+.puerta .err{color:#b3261e;min-height:1.4em;margin:8px 0 0;font-size:14px}
+.puerta a{color:var(--azul-osc);font-weight:600;display:inline-block;margin-top:14px;font-size:14.5px}
 .cli{font-size:13px;color:#b9c0c8;border-left:1px solid #333;padding-left:18px;line-height:1.25}
 .cli b{color:#fff;display:block;font-size:14px}.cli em{font-style:normal;color:var(--verde);font-weight:600}
 .puntos{background:#000;color:#fff;border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:13.5px}
@@ -214,6 +219,13 @@ button{cursor:pointer;border:0;background:none}
  .ficha{grid-template-columns:1fr}.ficha .img{border-right:0;border-bottom:1px solid var(--linea);min-height:220px}
  .pie-pedido{padding:8px 12px}
 }
+@media(max-width:1000px){.cates{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:104px;grid-template-rows:auto auto;overflow-x:auto;margin:0 -20px 18px;padding:0 20px 6px;scrollbar-width:none}}
+@media(max-width:899px){.portada{padding:20px 16px 4px}.portada .in{grid-template-columns:1fr}.portada p.datos{font-size:15px}.rep{margin-top:14px}
+.tira{padding:12px 16px 14px}.tira .btn-oscuro{padding:0 13px;font-size:16px}.tira .btn-oscuro .lar{display:none}.tira .btn-oscuro .cor{display:inline}.tclub .baj{flex-direction:column;align-items:stretch}.tclub .cmas{padding:12px}
+.busca input{font-size:16px;padding:15px 38px 15px 46px}.busca .campo svg{left:13px}
+#club{background:linear-gradient(var(--azul-osc) 55%,var(--fondo) 55%);padding:3px 16px 0;margin-top:-1px}
+body.buscando #club{display:none}.lado button[data-k]{display:none}}
+@media(max-width:860px){.cates{margin:0 -12px 18px;padding:0 12px 6px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 #q::-webkit-search-cancel-button{display:none}
 .esc button{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #d9dce1;border-radius:9px;padding:9px 12px;font:inherit;text-align:left;cursor:pointer;margin-top:4px}
@@ -256,7 +268,7 @@ button{cursor:pointer;border:0;background:none}
   <p id="pMsg">Ingrese la clave que le envió su vendedor.</p>
   <form id="pForm"><input id="pClave" placeholder="Su clave" autocomplete="off" autocapitalize="characters" aria-label="Clave de cliente"><p class="err" id="pErr" role="alert"></p><button class="enviar">Entrar</button></form>
   <a id="pPedir" href="#" target="_blank" rel="noopener">No tengo clave: pedirla por WhatsApp</a>
-  <p style="margin:14px 0 0;font-size:12.5px;color:#9aa1a9">Su clave es personal. Por seguridad se registra cada ingreso.</p>
+  <p style="margin:14px 0 0;font-size:12.5px;color:#6a7078">Su clave es personal. Por seguridad se registra cada ingreso.</p>
 </div></div>
 <header class="barra">
   <img src="logo.png" alt="Septimotos DJ">
@@ -265,28 +277,29 @@ button{cursor:pointer;border:0;background:none}
   <button class="btn-pedido" onclick="abrirPanel()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l3 12h11l2-8H7"/></svg>Enviar pedido <span class="n" id="nBarra">0</span></button>
 </header>
 
-<section class="portada"><div class="in">
-  <h1>Pida sus repuestos en minutos</h1>
-  <p>Busque por código, repuesto o moto, sume cantidades y envíe el pedido por WhatsApp. Las existencias son las de la última actualización.</p>
-  <div class="datos"><span><b id="dProd">–</b> productos disponibles</span><span>Actualizado <b id="dFecha">–</b></span><span class="oculto" id="dMin">Compra mínima <b></b></span></div>
-</div></section>
+<section class="portada" id="portada"><div class="in" id="portIn"><div>
+  <h1 id="saludo">¿Qué repuesto necesita?</h1>
+  <p class="datos"><b id="dProd">–</b> repuestos con existencias al <b id="dFecha">–</b>. Arme el pedido y envíelo por WhatsApp.<span class="oculto" id="dMin"> Compra mínima <b></b>.</span></p>
+  <button class="rep oculto" id="btnRep2" onclick="repetir()">Repetir mi último pedido</button>
+</div></div></section>
+
+<div class="tira" id="tira"><div class="busca">
+    <div class="campo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Producto, código o moto" autocomplete="off" aria-label="Buscar">
+      <button class="limpiar oculto" id="qx" aria-label="Borrar búsqueda">✕</button>
+    </div>
+    <button class="btn-oscuro" onclick="abrirRapido()"><span class="lar">Pedir por códigos</span><span class="cor">Códigos</span></button>
+</div></div>
 
 <section class="club oculto" id="club" aria-label="Club de puntos"></section>
 
 <main class="cuerpo">
-  <div class="busca">
-    <div class="campo">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="Buscar producto, código o moto…" autocomplete="off" aria-label="Buscar">
-      <button class="limpiar oculto" id="qx" aria-label="Borrar búsqueda">✕</button>
-    </div>
-    <button class="btn-oscuro" onclick="abrirRapido()"><i>⚡</i>Pedido rápido por códigos</button>
-    <button class="btn-top" id="bTop" onclick="ponerTop(!soloTop)">Lo más pedido</button>
-  </div>
+  <div class="cates" id="cates" aria-label="Categorías"></div>
   <section class="promos oculto" id="promos"><h2>Promos para mayoristas</h2><div class="fila" id="promosFila"></div></section>
   <div class="motos" id="motos"><span>Su moto:</span></div>
 
-  <div class="dos">
+  <div class="dos" id="dos">
     <aside class="lado" id="lado"></aside>
     <section>
       <div class="resumen"><span id="cuenta"></span>
@@ -340,7 +353,7 @@ let CLI=null,canjear=false,LLAVE=null;
 let HOY='';const dmy=f=>f.slice(8)+'/'+f.slice(5,7)+'/'+f.slice(0,4);
 function semestre(){const pt=D.cfg.puntos||{},y=+HOY.slice(0,4),s1=+HOY.slice(5,7)<=6,fin=pt.primer_cierre&&HOY<=pt.primer_cierre?pt.primer_cierre:y+(s1?'-06-30':'-12-31'),g=new Date(fin+'T12:00:00');g.setDate(g.getDate()+((D.cfg.puntos||{}).gracia_dias||0));
   return {fin,usar:g.toLocaleDateString('en-CA'),dias:Math.round((new Date(fin+'T12:00:00')-new Date(HOY+'T12:00:00'))/864e5)}}
-const COLN=['#d9905a','#c9d1d9','#f2c230','#6fd6ff'];
+const COLN=[['#f6cdae','#dd9763'],['#f7f9fb','#b9c4cf'],['#ffe98f','#f0bd22'],['#e2f9ff','#74d4fb']];
 function nivel(compras){const ns=(D.cfg.puntos||{}).niveles||[];let i=0;ns.forEach((n,k)=>{if(compras>=(n.desde||0))i=k});return {i,n:ns[i]||{nombre:'',multiplica:1},sig:ns[i+1]||null,ns}}
 const faltaN=n=>COP(Math.max(1000,Math.ceil((n-1)/1000)*1000));
 function multi(){return D&&(D.cfg.puntos||{}).niveles?nivel(CLI.compras||0).n.multiplica||1:1}
@@ -350,14 +363,16 @@ function pendientes(){let a=[];try{a=JSON.parse(localStorage.getItem('sdj_pend')
 function pintarClub(){
   const pt=D.cfg.puntos||{};if(!pt.por_cada||CLI.tipo==='v'){$('club').classList.add('oculto');return}
   const tiene=CLI.puntos||0,comp=CLI.compras||0,nv=nivel(comp),pend=pendientes().reduce((a,x)=>a+x.p,0);
-  const top=nv.ns.length?nv.ns[nv.ns.length-1].desde||1:1,pc=nv.ns.length>1?Math.min(100,comp/top*100):100;
-  const dec=m=>String(m).replace('.',',');
-  $('club').style.setProperty('--cn',COLN[nv.i]||COLN[0]);
-  $('club').innerHTML='<div class="in"><div class="niv"><span class="ins">'+esc((nv.n.nombre||'C')[0])+'</span><div><small>'+esc(pt.club||'Club de puntos')+'</small><b>'+(nv.n.nombre?'Nivel '+esc(nv.n.nombre):'Sus puntos')+'</b></div></div>'
-   +'<div class="av">'+(nv.ns.length>1?'<p>'+(nv.sig?'Le faltan <b>'+faltaN(nv.sig.desde-comp)+'</b> en compras para subir a <b>'+esc(nv.sig.nombre)+'</b> y ganar '+dec(nv.sig.multiplica)+' puntos por cada '+COP(pt.por_cada)+'.':'Está en el nivel más alto: gana <b>'+dec(nv.n.multiplica)+' puntos</b> por cada '+COP(pt.por_cada)+'.')+'</p><div class="riel"><i style="width:'+pc.toFixed(1)+'%"></i></div><div class="marcas">'+nv.ns.map((n,k)=>'<span class="'+(k<=nv.i?'ya':'')+'">'+esc(n.nombre)+(n.desde?' · '+(n.desde>=1e6?'$'+String(Math.floor(n.desde/1e5)/10).replace('.',',')+' M':COP(n.desde)):'')+'</span>').join('')+'</div>':'<p>Gana '+dec(multi())+' punto por cada '+COP(pt.por_cada)+' facturados.</p>')+'</div>'
-   +'<div class="pts"><b>'+tiene.toLocaleString('es-CO')+'</b><span>puntos = '+COP(tiene*(pt.valor_punto||0))+'</span>'+(pend?'<em>+'+pend.toLocaleString('es-CO')+' por confirmar</em>':'')+'</div>'
-   +(pt.periodo==='semestre'?(()=>{const s=semestre();return '<p class="vence'+(s.dias<=30?' ya':'')+'">'+(s.dias<=30?'Su nivel y sus puntos de este semestre cierran <b>'+(s.dias<=0?'hoy':'en '+s.dias+(s.dias===1?' día':' días'))+'</b> ('+dmy(s.fin)+').':'Semestre hasta el '+dmy(s.fin)+'.')+' Puede usar los puntos hasta el '+dmy(s.usar)+'.'+(CLI.puntos_ant?' Tiene <b>'+CLI.puntos_ant.toLocaleString('es-CO')+' puntos</b> del semestre pasado: úselos antes del '+dmy(CLI.ant_hasta)+'.':'')+'</p>'})():'')
-   +'<button class="cmas" onclick="verReglas()">Cómo gano puntos</button></div>';
+  const dec=m=>String(m).replace('.',','),co=COLN[nv.i]||COLN[0],ns=nv.ns;
+  $('club').style.setProperty('--c1',co[0]);$('club').style.setProperty('--c2',co[1]);
+  const avance=k=>{const de=ns[k].desde||0,a=ns[k+1]?ns[k+1].desde:de;return k<nv.i||a<=de&&k===nv.i?100:k>nv.i?0:Math.max(2,Math.min(100,(comp-de)/(a-de)*100))};
+  const gana=m=>dec(m)+(m===1?' punto':' puntos')+' por cada '+COP(pt.por_cada);
+  const s=pt.periodo==='semestre'?semestre():null;
+  $('club').innerHTML='<div class="tclub"><div class="arr"><span>'+esc(pt.club||'Club de puntos')+'</span><b>'+esc(nv.n.nombre||'')+'</b></div>'
+   +'<div>'+(tiene?'<div class="num">'+tiene.toLocaleString('es-CO')+'<small>puntos, valen '+COP(tiene*(pt.valor_punto||0))+'</small></div>':'<div class="num txt">'+(pend?'Sus primeros puntos ya vienen':'Su próxima compra ya suma puntos')+'</div>')+(pend?'<div class="pend">+'+pend.toLocaleString('es-CO')+' puntos por confirmar</div>':'')+'</div>'
+   +(ns.length>1?'<div class="tramos">'+ns.map((n,k)=>'<span class="'+(k<=nv.i?'ya':'')+'"><i><u style="width:'+avance(k).toFixed(0)+'%"></u></i>'+esc(n.nombre)+'</span>').join('')+'</div>':'')
+   +'<p>'+(nv.sig?'Compre <b>'+faltaN(nv.sig.desde-comp)+'</b> más, suba a <b>'+esc(nv.sig.nombre)+'</b> y gane '+gana(nv.sig.multiplica)+'.':'Está en el nivel más alto: gana '+gana(nv.n.multiplica||1)+'.')+'</p>'
+   +'<div class="baj"><span>'+(s?(s.dias<=30?'<b>'+(s.dias<=0?'El semestre cierra hoy':'El semestre cierra en '+s.dias+(s.dias===1?' día':' días'))+'</b>. ':'Semestre hasta el '+dmy(s.fin)+'. ')+'Use sus puntos hasta el '+dmy(s.usar)+'.'+(CLI.puntos_ant?' Tiene <b>'+CLI.puntos_ant.toLocaleString('es-CO')+'</b> del semestre pasado: úselos antes del '+dmy(CLI.ant_hasta)+'.':''):'')+'</span><button class="cmas" onclick="verReglas()">Cómo gano puntos</button></div></div>';
   $('club').classList.remove('oculto');
 }
 function verReglas(){
@@ -374,7 +389,7 @@ async function media(o){if(cacheM[o.f])return cacheM[o.f];const b=new Uint8Array
 function verImagen(o,q,titulo){
   $('caja').innerHTML='<button class="cerrar" onclick="cerrarTodo()" aria-label="Cerrar">✕</button><div class="grande"><img alt="'+esc(titulo)+'">'+(q?'<button class="enviar" id="gVer">Ver estos productos</button>':'')+'</div>';
   media(o).then(u=>{const i=$('caja').querySelector('img');if(i)i.src=u});
-  if(q)$('gVer').onclick=()=>{cerrarTodo();$('q').value=q;cat=-1;$('lado').querySelectorAll('button').forEach((x,i)=>x.classList.toggle('activo',i===0));aplicar();$('q').scrollIntoView({block:'start'})};
+  if(q)$('gVer').onclick=()=>{cerrarTodo();$('q').value=q;cat=-1;aplicar();irResultados()};
   $('modal').classList.remove('oculto');$('velo').classList.remove('oculto');
 }
 function verCuentas(){if(D&&D.cuentas)verImagen(D.cuentas,'','Cuentas autorizadas para pagar')}
@@ -432,14 +447,15 @@ function iniciar(d){
   if(v&&d.cfg.vendedores&&d.cfg.vendedores[v]){const o=d.cfg.vendedores[v];tel=o.whatsapp;vendedor=o.nombre;vendSlug=v;$('vend').classList.remove('oculto');$('vend').querySelector('b').textContent=o.nombre}
   $('cli').classList.remove('oculto');$('cli').querySelector('b').textContent=CLI.negocio||CLI.nombre;
   $('cli').querySelector('span').innerHTML='<em>'+(CLI.puntos||0).toLocaleString('es-CO')+' puntos</em>'+(desc?' · '+CLI.descuento+'% de descuento':'');
-  pintarClub();
+  const nm=(CLI.nombre||'').trim().split(/\s+/)[0];if(nm)$('saludo').innerHTML='Hola, '+esc(nm[0].toUpperCase()+nm.slice(1).toLowerCase())+'.<br>¿Qué repuesto necesita?';
+  pintarClub();ubicarClub();
   $('dProd').textContent=P.length.toLocaleString('es-CO');
   const f=d.actualizado.split(' ')[0].split('-');$('dFecha').textContent=f[2]+'/'+f[1]+'/'+f[0];
   if(d.cfg.minima>0){$('dMin').classList.remove('oculto');$('dMin').querySelector('b').textContent=COP(d.cfg.minima)}
   const pre={cNom:CLI.nombre,cNeg:CLI.negocio,cCiu:CLI.ciudad};
   ['cNom','cNeg','cCiu'].forEach(k=>{$(k).value=localStorage.getItem('sdj_'+k)||pre[k]||'';$(k).oninput=e=>localStorage.setItem('sdj_'+k,e.target.value)});
-  if(localStorage.getItem('sdj_ultimo'))$('btnRepetir').classList.remove('oculto');
-  pintarLado();pintarMotos();pintarPromos();aplicar();pintarCarro();$('puerta').remove();
+  if(localStorage.getItem('sdj_ultimo'))['btnRepetir','btnRep2'].forEach(i=>$(i).classList.remove('oculto'));
+  pintarLado();pintarCates();pintarMotos();pintarPromos();aplicar();pintarCarro();$('puerta').remove();
   const pd=new URLSearchParams(location.search).get('ped');if(pd)verPedido(pd);
   const pc=new URLSearchParams(location.search).get('p');if(pc&&porCod.get(pc.toUpperCase()))abrirFicha(pc.toUpperCase());
 }
@@ -451,19 +467,33 @@ function pintarLado(){
   orden.forEach(i=>h+='<button data-k="'+i+'"><span>'+esc(D.cats[i])+'</span><small>'+n[i].toLocaleString('es-CO')+'</small></button>');
   h+='<hr><label class="opc"><input type="checkbox" id="fTop"> Lo más pedido</label><label class="opc"><input type="checkbox" id="fNuevo"> Recién llegados</label><label class="opc"><input type="checkbox" id="fFoto"> Solo con foto</label>';
   $('lado').innerHTML=h;
-  $('lado').onclick=e=>{const b=e.target.closest('button[data-k]');if(!b)return;cat=+b.dataset.k;$('lado').querySelectorAll('button').forEach(x=>x.classList.toggle('activo',x===b));aplicar()};
+  $('lado').onclick=e=>{const b=e.target.closest('button[data-k]');if(!b)return;cat=+b.dataset.k;aplicar();irResultados()};
   $('fNuevo').onchange=e=>{soloNuevo=e.target.checked;aplicar()};$('fTop').onchange=e=>{ponerTop(e.target.checked)};$('fFoto').onchange=e=>{soloFoto=e.target.checked;aplicar()};
 }
-function pintarMotos(){MOTOS.forEach(m=>{const b=document.createElement('button');b.textContent=m;b.onclick=()=>{const q=$('q');const t=q.value.trim();q.value=(t&&!plano(t).includes(plano(m))?t+' ':'')+(plano(t).includes(plano(m))?t:m);aplicar();q.focus()};$('motos').appendChild(b)})}
+const PORT={'Motor':'50003','Frenos':'160537','Aceites y Lubricantes':'7704790200048','Eléctrico':'2751','Transmisión':'CEN3','Kit Arrastre':'168011','Filtros':'110720','Llantas y Rines':'7701023386463','Iluminación':'A9543B','Suspensión y Dirección':'RT0004','Carrocería y Controles':'2572','Guayas y Cables':'168590','Cascos y Accesorios':'CTC3107','Herramientas':'801119','Tornillería y Herrajes':'085529','Otros':'L24'};
+function pintarCates(){
+  const orden=Object.keys(PORT).map(n=>D.cats.indexOf(n)).filter(i=>i>=0);D.cats.forEach((c,i)=>{if(!orden.includes(i))orden.push(i)});
+  const foto=i=>{let x=porCod.get(PORT[D.cats[i]]);if(!x||!x.i)x=P.filter(y=>y.k===i&&y.i).sort((a,b)=>(a.r||1e9)-(b.r||1e9))[0];return x?'<img alt="" src="'+esc(img(x,240))+'">':''};
+  $('cates').innerHTML='<button id="bTop"><span class="f sol">Top '+TOPN+'</span>Lo más pedido</button><button id="bNue"><span class="f sol az">Nuevo</span>Recién llegados</button>'+orden.map(i=>'<button data-k="'+i+'"><span class="f">'+foto(i)+'</span>'+esc(D.cats[i])+'</button>').join('');
+  $('cates').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='bTop')return ponerTop(!soloTop);
+    if(b.id==='bNue'){soloNuevo=!soloNuevo;$('fNuevo').checked=soloNuevo}else cat=cat===+b.dataset.k?-1:+b.dataset.k;aplicar();irResultados()};
+}
+function irResultados(ya){const y=$('dos').getBoundingClientRect().top+scrollY-document.querySelector('.barra').offsetHeight-$('tira').offsetHeight-14;scrollTo({top:Math.max(0,y),behavior:ya?'instant':'smooth'})}
+const ancho=matchMedia('(min-width:900px)');
+function ubicarClub(){if(ancho.matches)$('portIn').append($('club'));else $('tira').after($('club'));$('portIn').classList.toggle('solo',!ancho.matches||$('club').classList.contains('oculto'))}
+ancho.addEventListener('change',ubicarClub);
+const medirBarra=()=>document.documentElement.style.setProperty('--hb',document.querySelector('.barra').offsetHeight+'px');medirBarra();addEventListener('resize',medirBarra);addEventListener('load',medirBarra);
+function pintarMotos(){MOTOS.forEach(m=>{const b=document.createElement('button');b.textContent=m;b.onclick=()=>{const q=$('q');const t=q.value.trim();q.value=(t&&!plano(t).includes(plano(m))?t+' ':'')+(plano(t).includes(plano(m))?t:m);aplicar();irResultados()};$('motos').appendChild(b)})}
 
-let tmr;$('q').addEventListener('input',()=>{clearTimeout(tmr);tmr=setTimeout(aplicar,140)});
+let tmr;$('q').addEventListener('input',()=>{clearTimeout(tmr);tmr=setTimeout(()=>{aplicar();if($('q').value.trim())irResultados(true)},140)});
 $('qx').onclick=()=>{$('q').value='';aplicar();$('q').focus()};
 $('orden').onchange=aplicar;
 
 const TOPN=60;
-function ponerTop(v){soloTop=v;const c=$('fTop');if(c)c.checked=v;$('bTop').classList.toggle('act',v);if(v){$('orden').value='top'}aplicar();if(v)$('bTop').scrollIntoView({block:'start',behavior:'smooth'})}
+function ponerTop(v){soloTop=v;const c=$('fTop');if(c)c.checked=v;$('bTop').classList.toggle('act',v);if(v){$('orden').value='top'}aplicar();if(v)irResultados()}
 function aplicar(){
   const t=plano($('q').value.trim());$('qx').classList.toggle('oculto',!t);
+  document.body.classList.toggle('buscando',!!t);$('cates').classList.toggle('oculto',!!t);$('bNue').classList.toggle('act',soloNuevo);document.querySelectorAll('#cates [data-k],#lado [data-k]').forEach(b=>{const y=+b.dataset.k===cat;b.classList.toggle('act',y);b.classList.toggle('activo',y)});
   $('promos').classList.toggle('oculto',!!t||soloTop||!(D&&D.promos&&D.promos.length));$('motos').classList.toggle('oculto',!!t||soloTop);
   const pal=t?t.split(/\s+/):[];
   filtro=P.filter(x=>(cat<0||x.k===cat)&&(!soloFoto||x.i)&&(!soloNuevo||x.nv)&&(!soloTop||(x.r&&x.r<=TOPN))&&pal.every(w=>x.b.includes(w)));
@@ -573,7 +603,7 @@ async function alPortapapeles(t){try{await navigator.clipboard.writeText(t);retu
 async function copiaCod(i){const ok=await alPortapapeles(PED[i].c);$('pf'+i).classList.add('ok');tostada(ok?'Código '+PED[i].c+' copiado':'No se pudo copiar. Manténgalo presionado para copiarlo.')}
 async function copiaPedido(){const ok=await alPortapapeles('Código\tProducto\tCantidad\tPrecio\n'+PED.map(l=>[l.c,l.n,l.q,l.u||''].join('\t')).join('\n'));tostada(ok?'Pedido copiado. Péguelo en Excel.':'No se pudo copiar el pedido.')}
 function cerrarPedido(){document.body.classList.remove('vp');history.replaceState(null,'',location.pathname+location.hash);cerrarTodo()}
-function guardarUltimo(){localStorage.setItem('sdj_ultimo',JSON.stringify(carro));$('btnRepetir').classList.remove('oculto')}
+function guardarUltimo(){localStorage.setItem('sdj_ultimo',JSON.stringify(carro));['btnRepetir','btnRep2'].forEach(i=>$(i).classList.remove('oculto'))}
 function enviar(){
   if(!lineas().length)return;let t=textoPedido(false);if(encodeURIComponent(t).length>3800)t=textoPedido(true);
   if(CLI.tipo!=='v'){const g=ganaCon(lineas().reduce((a,l)=>a+l.q*l.u,0));if(g){const a=pendientes();a.push({p:g,t:Date.now(),ref:CLI.puntos||0,de:CLI.nombre||''});localStorage.setItem('sdj_pend',JSON.stringify(a))}}
